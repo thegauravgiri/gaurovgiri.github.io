@@ -1,0 +1,3 @@
+# Ad sellers authorised for all apps published by Gaurav Giri.
+# One line per ad network account; add new networks here.
+google.com, pub-3002721976030617, DIRECT, f08c47fec0942fa0

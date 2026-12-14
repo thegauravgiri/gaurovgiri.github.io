@@ -45,7 +45,6 @@ html.dark { color-scheme: dark; }
 body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; font-variation-settings: "wdth" 100; -webkit-font-smoothing: antialiased; }
 
 /* Display type: expanded width is the voice of the page. */
-.display { font-weight: 650; font-variation-settings: "wdth" 118; letter-spacing: -0.015em; line-height: 0.95; }
 .title { font-weight: 600; font-variation-settings: "wdth" 110; letter-spacing: -0.01em; line-height: 1.1; }
 
 :focus-visible { outline: 2px solid var(--marigold); outline-offset: 3px; border-radius: 6px; }

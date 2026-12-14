@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Agent from "../components/agent/Agent";
 import { projects } from "../data/projects";
+import { SHOW_HIDDEN_PAGES } from "../config";
 const posts = (await getCollection("blog", (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const stats = [
@@ -30,7 +31,7 @@ const selected = ["Mitra", "Lightweight parasitic egg detection", "Aitihasik Kat
           The avatar above is a 3D model of me speaking with my cloned voice. Ask it about my work in English or Nepali.
         </p>
         <div class="mt-7 flex flex-wrap gap-3">
-          <a class="btn btn-primary" href="/cv">View CV</a>
+          {SHOW_HIDDEN_PAGES && <a class="btn btn-primary" href="/cv">View CV</a>}
           <a class="btn btn-quiet" href="mailto:gaurovgiri@gmail.com">Email me</a>
         </div>
       </div>
@@ -44,7 +45,7 @@ const selected = ["Mitra", "Lightweight parasitic egg detection", "Aitihasik Kat
       </ul>
     </section>
 
-    <section aria-labelledby="work" class="mt-20">
+    {SHOW_HIDDEN_PAGES && <section aria-labelledby="work" class="mt-20">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <h2 id="work" class="title text-3xl">Selected work</h2>
         <a class="link text-slate" href="/projects">All projects →</a>
@@ -60,7 +61,7 @@ const selected = ["Mitra", "Lightweight parasitic egg detection", "Aitihasik Kat
           </li>
         ))}
       </ul>
-    </section>
+    </section>}
 
     {posts.length > 0 && (
       <section aria-labelledby="recent" class="mt-20">

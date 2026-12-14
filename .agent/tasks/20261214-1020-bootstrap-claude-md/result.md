@@ -1,0 +1,9 @@
+# Task result
+Status: done
+Summary: About, Achievements, CV, Projects are hidden behind one switch (SHOW_HIDDEN_PAGES in src/config.ts, or env PUBLIC_SHOW_HIDDEN_PAGES=true). Old URLs redirect to /. Home keeps avatar + intro; CV button and "Selected work" teaser removed.
+Evidence: `npm run build` passes (hidden): dist/{about,achievements,cv,projects}/index.html are 272-byte meta-refresh redirects; grep of dist HTML/XML for links to the four paths (outside the redirect pages) finds none; sitemap lists only / and /blog/. With PUBLIC_SHOW_HIDDEN_PAGES=true: full pages (~14.5-14.8 KB), nav and home links back, sitemap lists all four; flipped back and rebuilt hidden. No screenshots (no browser run): home before = avatar, intro with "View CV" + "Email me", highlights, Selected work (3 cards), Recent writing; after = avatar, intro with "Email me" only, highlights, Recent writing. Nav shows only "Writing".
+Files changed: src/config.ts (new), src/pages/{about,achievements,cv,projects}.astro, src/pages/index.astro, src/layouts/Base.astro, astro.config.mjs, README.md, CLAUDE.md (new), .agent/tasks/...
+Branch: worktree-hide-sections
+Open questions: Blog and RSS were not named, so left unchanged (nav "Writing", footer RSS, home "Recent writing" still show). The avatar's prompt/knowledge lives in the backend (out of scope); no repo text tells visitors to visit hidden pages. No robots.txt or JSON-LD exist. Sitemap filter reads the env var only (astro.config.mjs cannot import the TS constant), so flipping only the constant leaves the four pages out of the sitemap; set the env var in the workflow for a full restore.
+Next step: Review the branch; merging to main deploys, so the owner decides (no push done).
+Lesson candidate: Astro static pages can be hidden by `return Astro.redirect()` in frontmatter, which emits a meta-refresh page on GitHub Pages.

@@ -1,4 +1,6 @@
 ---
+import { SHOW_HIDDEN_PAGES } from "../config";
+if (!SHOW_HIDDEN_PAGES) return Astro.redirect("/", 301);
 import Base from "../layouts/Base.astro";
 import { achievements } from "../data/achievements";
 const groups = [...new Set(achievements.map((a) => a.group))];

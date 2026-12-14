@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { getCollection } from "astro:content";
+import { SHOW_HIDDEN_PAGES } from "../config";
 interface Props { title?: string; description?: string; wide?: boolean; stage?: boolean; image?: string }
 const { title, description = "Gaurav Giri is an AI engineer in Kathmandu working on speech, language and vision. Talk to his voice avatar in English or Nepali.", wide = false, stage = false, image = "/og.jpg" } = Astro.props;
 const fullTitle = title ? `${title}, Gaurav Giri` : "Gaurav Giri, AI engineer";
@@ -9,10 +10,12 @@ const fullTitle = title ? `${title}, Gaurav Giri` : "Gaurav Giri, AI engineer";
 const hasPosts = (await getCollection("blog", (p) => !p.data.draft)).length > 0;
 const nav = [
   ...(hasPosts ? [{ href: "/blog", label: "Writing" }] : []),
-  { href: "/projects", label: "Projects" },
-  { href: "/achievements", label: "Achievements" },
-  { href: "/cv", label: "CV" },
-  { href: "/about", label: "About" },
+  ...(SHOW_HIDDEN_PAGES ? [
+    { href: "/projects", label: "Projects" },
+    { href: "/achievements", label: "Achievements" },
+    { href: "/cv", label: "CV" },
+    { href: "/about", label: "About" },
+  ] : []),
 ];
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = new URL(Astro.url.pathname, Astro.site);

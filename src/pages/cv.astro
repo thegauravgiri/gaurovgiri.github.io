@@ -1,4 +1,6 @@
 ---
+import { SHOW_HIDDEN_PAGES } from "../config";
+if (!SHOW_HIDDEN_PAGES) return Astro.redirect("/", 301);
 import Base from "../layouts/Base.astro";
 const UPDATED = "November 2026";
 // role: bold; org: accent; when: right-aligned on desktop.

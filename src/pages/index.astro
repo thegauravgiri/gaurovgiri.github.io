@@ -6,46 +6,17 @@ import { projects } from "../data/projects";
 import { SHOW_HIDDEN_PAGES } from "../config";
 const posts = (await getCollection("blog", (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-const stats = [
-  { value: "90,000+", label: "live phone calls handled by Nepali voice AI I built" },
-  { value: "2", label: "peer-reviewed papers in computer vision and audio" },
-  { value: "5+", label: "years building AI and software for real users" },
-  { value: "Lead", label: "Ed-Tech, Google Developer Groups Kathmandu" },
-];
 const selected = ["Mitra", "Lightweight parasitic egg detection", "Aitihasik Katha"]
   .map((n) => projects.find((p) => p.name === n)!)
   .filter(Boolean);
+const hasBelow = SHOW_HIDDEN_PAGES || posts.length > 0;
 ---
 <Base stage>
   <Agent client:load api={import.meta.env.PUBLIC_AVATAR_API ?? ""} turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? ""} />
-  <div aria-hidden="true" class="h-20 bg-gradient-to-b from-[#0b1116] to-transparent"></div>
+  {hasBelow && <div aria-hidden="true" class="h-20 bg-gradient-to-b from-[#0b1116] to-transparent"></div>}
 
-  <div class="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-8">
-    <section aria-labelledby="who" class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
-      <div>
-        <h2 id="who" class="title text-3xl">Who you’re talking to</h2>
-        <p class="mt-5 max-w-[46ch] text-lg">
-          I’m an AI and software engineer in Kathmandu. I build speech, language and vision systems that hold up in production, and I lead developer communities in Nepal.
-        </p>
-        <p class="mt-4 max-w-[46ch] text-slate">
-          The avatar above is a 3D model of me speaking with my cloned voice. Ask it about my work in English or Nepali.
-        </p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          {SHOW_HIDDEN_PAGES && <a class="btn btn-primary" href="/cv">View CV</a>}
-          <a class="btn btn-quiet" href="mailto:gaurovgiri@gmail.com">Email me</a>
-        </div>
-      </div>
-      <ul class="grid grid-cols-2 gap-px self-start overflow-hidden rounded-2xl bg-haze ring-1 ring-haze" aria-label="Highlights">
-        {stats.map((s) => (
-          <li class="bg-mist p-5">
-            <p class="display text-4xl">{s.value}</p>
-            <p class="mt-2 text-sm leading-snug text-slate">{s.label}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    {SHOW_HIDDEN_PAGES && <section aria-labelledby="work" class="mt-20">
+  <div class:list={["mx-auto w-full max-w-6xl px-4 pb-24 sm:px-8", !hasBelow && "hidden"]}>
+    {SHOW_HIDDEN_PAGES && <section aria-labelledby="work" class="mt-20 first:mt-0">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <h2 id="work" class="title text-3xl">Selected work</h2>
         <a class="link text-slate" href="/projects">All projects →</a>
@@ -64,7 +35,7 @@ const selected = ["Mitra", "Lightweight parasitic egg detection", "Aitihasik Kat
     </section>}
 
     {posts.length > 0 && (
-      <section aria-labelledby="recent" class="mt-20">
+      <section aria-labelledby="recent" class="mt-20 first:mt-0">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <h2 id="recent" class="title text-3xl">Recent writing</h2>
           <a class="link text-slate" href="/blog">All writing →</a>
